@@ -187,7 +187,7 @@ new lease. A worker can retry a deletion after an interruption because a missing
 file counts as success. SQL and files can diverge if a candidate was written
 and the process crashed before it could publish or enqueue it. A bounded offline
 sweep with all replicas stopped checks every candidate against all committed
-report references. [Offline orphan cleanup](../README.md#bounded-offline-orphan-cleanup)
+report references. [Offline orphan cleanup](server-reference.md#bounded-offline-orphan-cleanup)
 
 Filesystem paths must not be constructed from untrusted machine names or raw user-supplied filenames. Use UUIDs and server-generated keys. Resolve the operator-configured report root to a canonical path at startup, allowing trusted symlinked roots and parents, and constrain file operations to the opened directory with `os.Root`. Changing the original symlink must not redirect active storage; health endpoints do not check for replacement of the canonical root. Keep the canonical root and its parents under trusted operator control, and reject traversal outside the storage boundary. Reports may contain secrets emitted by DSC resources: protect at rest, restrict access, and never log or return reports outside authorized admin endpoints.
 
