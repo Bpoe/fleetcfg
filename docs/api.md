@@ -109,7 +109,7 @@ Administrator rotation issues an additional key for an existing identity, allows
 an overlap, and then revokes the previous key. Revoking the last administrator
 credential is permitted: local `fleetcfgd bootstrap` recovers the oldest identity
 only when no unrevoked administrator key remains. It otherwise refuses to issue
-or redisplay credentials. See [bootstrap and recovery](../README.md#bootstrap-and-credential-rotation)
+or redisplay credentials. See [bootstrap and recovery](server-reference.md#bootstrap-and-credential-rotation)
 for protected output and exceptional local recovery instructions.
 
 ### Administrator-created machine
@@ -735,7 +735,7 @@ publication rechecks the current receipt. A missing file still referenced by
 a retained report remains a storage error. Hidden history from older schemas
 is durably retired during upgrade. See the storage and orphan maintenance
 contract for offline recovery of untracked candidates.
-[Report storage and orphan maintenance](../README.md#latest-reports-and-execution-status)
+[Report storage and orphan maintenance](server-reference.md#latest-reports-and-execution-status)
 
 ### Optional change notifications
 

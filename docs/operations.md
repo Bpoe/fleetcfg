@@ -463,7 +463,7 @@ Hidden report history is queued for retirement during migration.
 Known unpublished candidates are queued when SQL is available. A crash
 before publication or enqueue can leave an untracked file. Use the bounded
 offline cleanup procedure with **all replicas stopped** so a candidate cannot
-still be in flight. [Offline orphan cleanup](../README.md#bounded-offline-orphan-cleanup)
+still be in flight. [Offline orphan cleanup](server-reference.md#bounded-offline-orphan-cleanup)
 
 ## HTTP, HTTPS and health
 
@@ -664,7 +664,7 @@ in a production proxy configuration.
 
 Existing machine/admin APIs require `Authorization: ApiKey <key>` over TLS;
 self-registration alone requires a Bearer registration token. See
-[machine self-registration](../README.md#machine-self-registration).
+[machine self-registration](server-reference.md#machine-self-registration).
 Use a client that
 loads credentials from a protected file/secret store, not literal shell args.
 Issuance returns secret material only once. Never record HTTP bodies of key

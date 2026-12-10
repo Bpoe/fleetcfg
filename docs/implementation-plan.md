@@ -31,7 +31,7 @@ Prefer fewer packages if the implementation remains small. Do **not** create emp
 
 - Create Go module, plain HTTP server, signal-aware graceful shutdown, structured logs, timeouts, `/health/live` and `/health/ready`.
 - Typed options: listen address, optional native TLS certificate/key, database engine and DSN, filesystem report root, polling max age, size/time limits. Fail clearly on invalid config.
-- Implemented configuration follow-up: optional startup-only JSON files via `-config` for server and bootstrap, with explicit CLI overrides and file-relative paths. Bootstrap validates only database-relevant settings. See [settings](../README.md#settings).
+- Implemented configuration follow-up: optional startup-only JSON files via `-config` for server and bootstrap, with explicit CLI overrides and file-relative paths. Bootstrap validates only database-relevant settings. See [settings](server-reference.md#settings).
 - SQLite migration runner and first schema; SQLite WAL/foreign keys/busy timeout; tests in temporary DB.
 - Define the same schema/migrations for PostgreSQL (can be delivered in PR 2 if that keeps PR 1 focused). Database driver selection is a runtime config choice, not separate service editions.
 - No auth bypass over either transport. Default to loopback HTTP; allow HTTP on any listening interface without opt-in settings. HTTPS is recommended to encrypt credentials in transit; select native HTTPS with a certificate/key or terminate HTTPS at a reverse proxy.
@@ -146,7 +146,7 @@ transaction. A per-replica worker processes leased batches after commit,
 retries failures, and recovers abandoned work on restart. Named reads recheck
 after concurrent retirement and obsolete report IDs return not found. For
 untracked candidates, see the bounded offline cleanup procedure.
-[Offline orphan cleanup](../README.md#bounded-offline-orphan-cleanup)
+[Offline orphan cleanup](server-reference.md#bounded-offline-orphan-cleanup)
 
 ## PR 5 — production readiness
 
